@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PsychAI: Medico-Legal Report Writer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/index.css" />
+    <style>
+      :root {
+        --color-bg: 249 250 251; /* gray-50 */
+        --color-surface: 255 255 255; /* white */
+        --color-subtle: 249 250 251; /* gray-50 */
+        --color-input: 243 244 246; /* gray-100 */
+        --color-text-main: 17 24 39; /* gray-900 */
+        --color-text-secondary: 107 114 128; /* gray-500 */
+        --color-border: 229 231 235; /* gray-200 */
+        --color-brand-primary: 4 120 87; /* #047857 */
+        --color-brand-primary-hover: 5 150 105; /* #059669 */
+      }
+      .dark {
+        --color-bg: 17 24 39; /* gray-900 */
+        --color-surface: 31 41 55; /* gray-800 */
+        --color-subtle: 17 24 39; /* gray-900 */
+        --color-input: 55 65 81; /* gray-700 */
+        --color-text-main: 249 250 251; /* gray-50 */
+        --color-text-secondary: 156 163 175; /* gray-400 */
+        --color-border: 55 65 81; /* gray-700 */
+        --color-brand-primary: 207 163 54; /* #cfa336 */
+        --color-brand-primary-hover: 224 180 72; /* Lighter gold for hover */
+      }
+      body {
+        background-color: rgb(var(--color-bg));
+        color: rgb(var(--color-text-main));
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'brand-sidebar': '#374151',
+              'brand-sidebar-active': '#4B5563',
+              'brand-primary': 'rgb(var(--color-brand-primary))',
+              'brand-primary-hover': 'rgb(var(--color-brand-primary-hover))',
+              'theme-bg': 'rgb(var(--color-bg))',
+              'theme-surface': 'rgb(var(--color-surface))',
+              'theme-subtle': 'rgb(var(--color-subtle))',
+              'theme-input': 'rgb(var(--color-input))',
+              'theme-main': 'rgb(var(--color-text-main))',
+              'theme-secondary': 'rgb(var(--color-text-secondary))',
+              'theme-border': 'rgb(var(--color-border))',
+            },
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^0.14.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@1.25.0",
+    "std/": "https://deno.land/std@0.177.0/"
+  }
+}
