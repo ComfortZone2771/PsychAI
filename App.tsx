@@ -419,18 +419,18 @@ const App: React.FC = () => {
             candidate_name: caseData.candidate_name || 'Test Candidate',
             company: caseData.company || 'Test Company',
             title: caseData.title || 'Test Title',
-            description: caseData.description,
+            description: caseData.description || '',
             cpp_score: caseData.cpp_score || '',
             primary_opp_style: caseData.primary_opp_style || '',
             secondary_opp_styles: caseData.secondary_opp_styles,
             opp_team_roles: caseData.opp_team_roles,
             cpp_problem_solving_styles: caseData.cpp_problem_solving_styles,
-            opp_persuasiveness: caseData.opp_persuasiveness,
-            opp_pragmatism: caseData.opp_pragmatism,
-            opp_optimism: caseData.opp_optimism,
-            opp_attention_to_detail: caseData.opp_attention_to_detail,
-            opp_rule_abiding: caseData.opp_rule_abiding,
-            learning_potential: caseData.learning_potential,
+            opp_persuasiveness: caseData.opp_persuasiveness || '',
+            opp_pragmatism: caseData.opp_pragmatism || '',
+            opp_optimism: caseData.opp_optimism || '',
+            opp_attention_to_detail: caseData.opp_attention_to_detail || '',
+            opp_rule_abiding: caseData.opp_rule_abiding || '',
+            learning_potential: caseData.learning_potential || '',
             status: caseData.status,
             organization_id: caseData.organization_id,
             created_by_id: caseData.created_by_id,
@@ -439,38 +439,43 @@ const App: React.FC = () => {
         
         console.log("Minimal case data being sent to database:", minimalCaseData);
         
-        const { data: newCase, error: caseError } = await supabaseApi.from('cases').insert(minimalCaseData).select().single();
-        if (caseError || !newCase) {
-             console.error("Error creating case:", caseError);
-             if (caseError?.message.includes("permission denied")) setRlsError(true);
-             return;
-        }
-
-        const { video, documents } = data.files;
-        if (video) {
-            const filePath = `${profile.organization_id}/${newCase.id}/${video.name}`;
-            const { error: uploadError } = await supabase.storage.from('media').upload(filePath, video);
-            if (!uploadError) {
-                await supabaseApi.from('case_media').insert({ case_id: newCase.id, organization_id: profile.organization_id, file_name: video.name, mime_type: video.type, storage_path: filePath, status: 'Awaiting Analysis' });
-            } else {
-                 console.error("Error uploading video:", uploadError);
+        // Try to insert the data and catch any errors
+        try {
+            const { data: newCase, error: caseError } = await supabaseApi.from('cases').insert(minimalCaseData).select().single();
+            if (caseError || !newCase) {
+                console.error("Error creating case:", caseError);
+                if (caseError?.message.includes("permission denied")) setRlsError(true);
+                return;
             }
-        }
-
-        for (const doc of documents) {
-            const filePath = `${profile.organization_id}/${newCase.id}/${doc.name}`;
-            const { error: uploadError } = await supabase.storage.from('documents').upload(filePath, doc);
-            if (!uploadError) {
-                await supabaseApi.from('documents').insert({ case_id: newCase.id, organization_id: profile.organization_id, file_name: doc.name, mime_type: doc.type, storage_path: filePath, status: 'Awaiting Analysis' });
-            } else {
-                console.error(`Error uploading document ${doc.name}:`, uploadError);
+            
+            const { video, documents } = data.files;
+            if (video) {
+                const filePath = `${profile.organization_id}/${newCase.id}/${video.name}`;
+                const { error: uploadError } = await supabase.storage.from('media').upload(filePath, video);
+                if (!uploadError) {
+                    await supabaseApi.from('case_media').insert({ case_id: newCase.id, organization_id: profile.organization_id, file_name: video.name, mime_type: video.type, storage_path: filePath, status: 'Awaiting Analysis' });
+                } else {
+                    console.error("Error uploading video:", uploadError);
+                }
             }
+
+            for (const doc of documents) {
+                const filePath = `${profile.organization_id}/${newCase.id}/${doc.name}`;
+                const { error: uploadError } = await supabase.storage.from('documents').upload(filePath, doc);
+                if (!uploadError) {
+                    await supabaseApi.from('documents').insert({ case_id: newCase.id, organization_id: profile.organization_id, file_name: doc.name, mime_type: doc.type, storage_path: filePath, status: 'Awaiting Analysis' });
+                } else {
+                    console.error(`Error uploading document ${doc.name}:`, uploadError);
+                }
+            }
+            
+            setIsNewCaseModalOpen(false);
+            await fetchCases(newCase.id);
+            setActiveView('assessment');
+            await handleStartAnalysis(newCase.id);
+        } catch (error) {
+            console.error("Unexpected error creating case:", error);
         }
-        
-        setIsNewCaseModalOpen(false);
-        await fetchCases(newCase.id);
-        setActiveView('assessment');
-        await handleStartAnalysis(newCase.id);
     };
 
     const handleStartAnalysis = async (caseId: string) => {
