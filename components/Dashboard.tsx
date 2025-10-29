@@ -12,6 +12,7 @@ import CaseReviewScoresView from './CaseReviewScoresView';
 import ReportEditor from './ReportEditor';
 import AssessmentReportEditor from './AssessmentReportEditor';
 import ChatAssistant from './ChatAssistant';
+import TaskScoringView from './TaskScoringView';
 
 interface DashboardProps {
   cases: Case[];
@@ -79,8 +80,8 @@ const Dashboard: React.FC<DashboardProps> = ({ cases, selectedCase, onSelectCase
     
     const TABS = [
         { id: 'task1', label: 'Task 1 - Media Review', icon: VideoIcon },
-        { id: 'task2', label: 'Task 2 - Document Review', icon: FileTextIcon },
-        { id: 'task3', label: 'Task 3 - Document Review', icon: FileTextIcon },
+        { id: 'task2', label: 'Task 2 - Document Review', icon: FileTextIcon, taskId: 2 },
+        { id: 'task3', label: 'Task 3 - Document Review', icon: FileTextIcon, taskId: 3 },
         { id: 'task4', label: 'Report Editing', icon: EditIcon },
     ];
     
@@ -101,12 +102,7 @@ const Dashboard: React.FC<DashboardProps> = ({ cases, selectedCase, onSelectCase
              <div className="flex flex-col gap-6">
                 <div>{main}</div>
                 <div>
-                    {/* Use the new CaseReviewScoresView for tasks 1-3, and DetailedScoresView for task 4 */}
-                    {activeTab === 'task4' ? (
-                        <DetailedScoresView caseData={selectedCase} />
-                    ) : (
-                        <CaseReviewScoresView caseData={selectedCase} activeTab={activeTab} />
-                    )}
+                    <CaseReviewScoresView caseData={selectedCase} activeTab={activeTab} />
                 </div>
             </div>
         );
@@ -115,8 +111,9 @@ const Dashboard: React.FC<DashboardProps> = ({ cases, selectedCase, onSelectCase
             case 'task1':
                 return mainContentLayout(<VideoPlayer media={selectedCase.media} caseData={selectedCase} />);
             case 'task2':
+                return <TaskScoringView results={selectedCase.dpsa_scoring_results || []} taskId={2} />;
             case 'task3':
-                return mainContentLayout(<DocumentViewer documents={selectedCase.documents} />);
+                return <TaskScoringView results={selectedCase.dpsa_scoring_results || []} taskId={3} />;
             case 'task4':
                 // Use the new AssessmentReportEditor component
                 return <AssessmentReportEditor caseId={selectedCase.id} onClose={() => {}} />;

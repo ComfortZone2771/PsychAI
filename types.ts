@@ -128,6 +128,7 @@ export interface Case {
     documents: CaseDocument[];
     assessment_report?: AssessmentReport;
     competency_analysis_results?: CompetencyAnalysisResult[];
+    dpsa_scoring_results?: DpsaScoringResult[];
 }
 
 export interface UserProfile {

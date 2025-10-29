@@ -19,7 +19,8 @@ const CASE_COLUMNS_SELECT = `
     media:case_media(*),
     documents(*),
     assessment_report:assessment_reports(*),
-    competency_analysis_results:competency_analysis_results(*, indicator_scores:indicator_score_items(*))
+    competency_analysis_results:competency_analysis_results(*, indicator_scores:indicator_score_items(*)),
+    dpsa_scoring_results(*)
 `;
 
 const App: React.FC = () => {
